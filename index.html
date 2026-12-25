@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0a07">
+  <title>DevTheNet: open source software</title>
+  <meta name="description" content="DevTheNet publishes open source software that you can run yourself.">
+  <link rel="icon" href="devthenet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="scene.js">
+  <link rel="modulepreload" href="wire.js">
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to the projects</a>
+  <main>
+    <section class="room" aria-label="The wire and its shadows">
+      <picture><source media="(max-aspect-ratio: 115/100)" srcset="devthenet-tall.webp" width="780" height="1688"><img src="devthenet-wide.webp" width="1600" height="1000" alt="A tangle of copper wire hangs in front of a wall, lit by one bulb. Its shadow on the wall spells DevTheNet." fetchpriority="high"></picture>
+      <canvas role="img" aria-label="A tangle of copper wire hangs in front of a wall. Its shadow changes with the place of the lamp." hidden></canvas>
+      <div class="label">
+        <h1>DevTheNet publishes open source software that you can run yourself.</h1>
+        <div class="captions">
+          <div class="hint"><p class="name">Two names hang in this wire.</p><p>Move the lamp until its shadow spells one.</p></div>
+          <div class="found" data-name="DevTheNet"><p class="name">The shadow spells DevTheNet.</p><p>There is another name in the same wire.</p></div>
+          <div class="found" data-name="Taskbeam"><p class="name">The shadow spells Taskbeam.</p><p>Run Agent Skills on a backend you choose, and see who ran what. Taskbeam is one server that offers them to tools that support Skills over MCP.</p></div>
+        </div>
+        <ul role="list" class="ways"><li><a href="#taskbeam" data-name="Taskbeam">About Taskbeam</a><p class="state">Coming soon</p></li></ul>
+      </div>
+      <form class="controls" hidden>
+        <label class="lamp"><span class="hidden">Place of the lamp, from left to right</span><input type="range" min="0" max="1000" value="0" step="5" aria-describedby="shows"></label>
+        <div class="buttons">
+          <button type="button" data-do="next">Next name</button>
+          <button type="button" data-do="inside" aria-pressed="false">Look from the lamp</button>
+          <button type="button" data-do="swing">Swing<span class="hidden"> the lamp</span></button>
+        </div>
+        <p class="hidden" id="shows"></p>
+        <p class="hidden" role="status"></p>
+      </form>
+    </section>
+    <div class="projects" id="projects" tabindex="-1">
+      <p class="explain">Two names hang in the one tangle of wire: DevTheNet and Taskbeam. Each falls into place in the shadow when the lamp is where it belongs.</p>
+    <article class="feature" id="taskbeam" aria-labelledby="taskbeam-name">
+      <img class="proof" loading="lazy" src="taskbeam-whole.webp" width="1600" height="1000" alt="The same tangle of wire, lit from another place. Its shadow spells Taskbeam.">
+      <div class="about">
+        <div class="top"><img class="mark" src="taskbeam.svg" alt="" width="48" height="48"><h2 id="taskbeam-name">Taskbeam</h2><p class="state">Coming soon</p></div>
+        <p class="summary">Run Agent Skills on a backend you choose, and see who ran what. Taskbeam is one server that offers them to tools that support Skills over MCP.</p>
+        <dl><div><dt>For</dt><dd>People who want to write a skill once, use it from tools that support Skills over MCP, and run the server themselves.</dd></div><div><dt>So far</dt><dd>The same skill has run on Claude Managed Agents and on LangGraph, with both runs in one history.</dd></div></dl>
+        <ul role="list" class="tags" aria-label="Tags"><li>MCP</li><li>Agent Skills</li><li>Go</li><li>MIT licence</li></ul>
+        
+      </div>
+      <ol role="list" class="steps"><li><strong>Your AI tool</strong> <span>Finds a skill and asks to run it</span></li><li><strong>Taskbeam</strong> <span>Serves the skill, starts the run and keeps the history</span></li><li><strong>A backend</strong> <span>Runs the agent that does the work</span></li></ol>
+    </article>
+    </div>
+  </main>
+</body>
+</html>

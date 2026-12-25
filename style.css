@@ -1,0 +1,147 @@
+/* A dark room with one lamp. The amber and the teal are those of Taskbeam's site. */
+@font-face { font-family: "Instrument Sans"; src: url("text.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0d0a07;
+  --fg: #f3e8d8;
+  --quiet: #bfae97;
+  --amber: #f2b84b;
+  --line: #3a2e20;
+  --card: #17120c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body { background: var(--bg); color: var(--fg); font: 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif; overflow-wrap: break-word; }
+
+a { color: var(--amber); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+ul, ol { padding: 0; list-style: none; }
+.hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.skip { position: absolute; z-index: 5; inset: 0 auto auto 0; padding: 0.6rem 1rem; background: var(--bg); }
+.skip:not(:focus) { transform: translateY(-110%); }
+
+/* The room */
+.room { position: relative; isolation: isolate; display: grid; grid-template-columns: clamp(17.5rem, 33vw, 30rem) 1fr; column-gap: clamp(1.25rem, 4vw, 4rem); align-items: end; height: 100vh; height: 100svh; min-height: 34rem; padding: 0 max(4vw, 1.25rem) 1.75rem; overflow: hidden; background: #1a130b; }
+.room img, canvas { position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; }
+.room img { object-fit: cover; object-position: 50% 100%; }
+canvas { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+canvas:active { cursor: grabbing; }
+[data-mode="webgl"] .room picture { visibility: hidden; }
+.room::after { content: ""; position: absolute; z-index: -2; inset: 60% 0 0; background: linear-gradient(transparent, rgb(9 6 3 / 0.2) 35%, rgb(9 6 3 / 0.55) 70%, rgb(9 6 3 / 0.75)); pointer-events: none; }
+
+/* The words are never on the picture. They have dark ground of their own, that the wall fades into. */
+.label { position: relative; grid-column: 1; align-self: center; display: grid; gap: clamp(1rem, 3.2vh, 2rem); }
+.label::before { content: ""; position: absolute; z-index: -1; --fade: clamp(3rem, 9vw, 9rem); inset: -100vh calc(-1 * var(--fade)) -100vh -50vw; background: linear-gradient(to left, transparent, rgb(13 10 7 / 0.12) calc(var(--fade) * 0.22), rgb(13 10 7 / 0.5) calc(var(--fade) * 0.55), rgb(13 10 7 / 0.88) calc(var(--fade) * 0.83), var(--bg) var(--fade)); pointer-events: none; }
+h1 { font-size: clamp(1.9rem, 3.5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.captions { display: grid; }
+.captions > div { grid-area: 1 / 1; }
+.captions .name { margin-block-end: 0.2rem; font-weight: 650; }
+.captions p:not(.name) { color: #d8c9b4; }
+/* Without the lamp only the name of the still picture is there. */
+.captions > div:not([data-name="DevTheNet"]) { visibility: hidden; opacity: 0; }
+[data-mode="webgl"] .captions > div { visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0s 0.25s; }
+[data-mode="webgl"] .captions > div.on { visibility: visible; opacity: 1; transition: opacity 0.8s 0.2s; }
+.ways { display: grid; gap: 0.5rem; }
+.ways li { display: flex; gap: 0.6rem; align-items: center; }
+.state { white-space: nowrap; }
+.ways a, button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1px solid rgb(243 232 216 / 0.42); border-radius: 2rem; font-weight: 550; line-height: 1.2; white-space: nowrap; transition: background-color 0.5s, color 0.5s; }
+.ways a { border-color: var(--amber); text-decoration: none; }
+.ways a:hover { text-decoration: underline; }
+.ways a.on { background: var(--amber); color: #1a1206; }
+
+.controls { position: relative; grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; align-items: center; }
+.controls[hidden] { display: none; }
+.lamp { flex: 1 1 14rem; }
+.buttons { display: flex; gap: 0.6rem; }
+button { justify-content: center; background: rgb(13 10 7 / 0.88); color: var(--fg); font: inherit; font-weight: 550; cursor: pointer; }
+button:hover { border-color: var(--amber); }
+button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1a1206; }
+
+input[type="range"] { appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: grab; }
+input::-webkit-slider-runnable-track { height: 2px; background: rgb(243 232 216 / 0.6); }
+input::-moz-range-track { height: 2px; background: rgb(243 232 216 / 0.6); }
+input::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; margin-top: calc(1px - 0.75rem); border-radius: 50%; background: radial-gradient(#fff6df 20%, #ffc45c 60%, #f0962c); box-shadow: 0 0 1.2rem 0.2rem rgb(255 170 60 / 0.55); }
+input::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: radial-gradient(#fff6df 20%, #ffc45c 60%, #f0962c); box-shadow: 0 0 1.2rem 0.2rem rgb(255 170 60 / 0.55); }
+
+@media (max-aspect-ratio: 115/100) {
+  .room { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding-block-end: 1.25rem; row-gap: 0.6rem; }
+  .room img { object-position: 50% 35%; }
+  .room::after { display: none; }
+  .label { grid-area: 1 / 1; align-self: end; gap: 0.85rem; }
+  .label::before { inset: -3.5rem -50vw -100vh; background: linear-gradient(transparent, rgb(13 10 7 / 0.12) 0.8rem, rgb(13 10 7 / 0.5) 1.9rem, rgb(13 10 7 / 0.88) 2.8rem, var(--bg) 3.5rem); }
+  .controls { grid-area: 2 / 1; flex-direction: column; align-items: stretch; }
+  .lamp { flex: none; }
+  .buttons { gap: 0.4rem; }
+  .buttons button { flex: 1 1 auto; }
+}
+@media (max-width: 30rem) {
+  .room { font-size: 0.9375rem; line-height: 1.42; }
+  .room img { object-position: 50% 100%; }
+  h1 { font-size: 1.5rem; }
+  .buttons button { padding-inline: 0.5rem; }
+}
+@media (max-width: 30rem) and (max-height: 40rem) {
+  .room { padding-block-end: 0.6rem; row-gap: 0; line-height: 1.35; }
+  .label { gap: 0.5rem; }
+  h1 { font-size: 1.25rem; }
+}
+@media (max-width: 22rem) {
+  .room .buttons button { padding-inline: 0.3rem; font-size: 0.8125rem; }
+}
+/* A phone on its side. */
+@media (min-aspect-ratio: 115/100) and (max-height: 34rem) {
+  .room { min-height: 20rem; padding-block-end: 0.6rem; font-size: 0.875rem; line-height: 1.35; }
+  .label { gap: 0.7rem; }
+  h1 { font-size: 1.375rem; }
+  .buttons { flex: 1 1 auto; gap: 0.4rem; }
+  .buttons button { flex: 1 1 auto; padding-inline: 0.5rem; }
+}
+
+/* The texts below */
+.projects, footer { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.projects { padding-block: clamp(3.5rem, 8vw, 6rem) 6rem; }
+.projects:focus { outline: none; }
+footer { padding-block-end: 3rem; }
+h2 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.015em; }
+.explain { max-width: 38rem; margin-block: 0 clamp(2.5rem, 5vw, 4rem); color: var(--quiet); font-size: 1.1875rem; }
+
+.feature { display: grid; grid-template-columns: 3fr 2fr; border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; scroll-margin-top: 1.5rem; }
+.feature + .feature { margin-block-start: 2rem; }
+[hidden] { display: none; }
+.proof { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; object-position: 50% 70%; }
+.about { display: grid; align-content: start; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); }
+.about:last-child { grid-column: 1 / -1; }
+.top { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; }
+.mark { flex: none; width: 3rem; height: 3rem; }
+.letter { display: grid; place-items: center; border-radius: 22%; background: #0f5c63; color: #fff; font-size: 1.5rem; font-weight: 700; }
+.state { display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.15rem 0.7rem; border: 1px solid rgb(243 232 216 / 0.3); border-radius: 1rem; background: rgb(13 10 7 / 0.6); font-size: 0.875rem; }
+.state::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--amber); }
+.summary { font-size: 1.25rem; line-height: 1.45; }
+dl { display: grid; gap: 1rem; }
+dt { font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--quiet); font-size: 0.9375rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+.about .links a { padding-block: 0.4rem; }
+.about .main { padding: 0.6rem 1.1rem; border-radius: 8px; background: var(--amber); color: #1a1206; font-weight: 600; text-decoration: none; }
+.about .main:hover { text-decoration: underline; }
+
+/* The way of a task, from step to step, like the wire. It ends in the lamp. */
+.steps { display: flex; flex-direction: column; padding: clamp(1.5rem, 4vw, 3rem); border-inline-start: 1px solid var(--line); }
+.steps li { position: relative; padding-inline-start: 2.25rem; }
+.steps li:not(:last-child) { flex: 1; padding-block-end: 2.5rem; }
+.steps strong { display: block; font-size: 1.25rem; line-height: 1.4; }
+.steps li::before { content: ""; position: absolute; inset: 0.35rem auto auto 0; width: 1rem; height: 1rem; border-radius: 50%; background: #b8683a; }
+.steps li:last-child::before { background: var(--amber); box-shadow: 0 0 1.2rem 0.25rem rgb(255 170 60 / 0.5); }
+.steps li:not(:last-child)::after { content: ""; position: absolute; inset: 1.1rem auto -0.6rem 0.4375rem; width: 0.125rem; background: #b8683a; }
+
+@media (max-width: 48rem) {
+  .feature { grid-template-columns: 1fr; }
+  .proof { aspect-ratio: 1.5; }
+  .steps { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}
